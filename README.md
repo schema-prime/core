@@ -11,6 +11,10 @@ source's structure, the entities and claims it contains, and — the part most
 formats omit — a character-level trace from every derived assertion back to the
 text that supports it.
 
+## What this builds
+
+An object built to this schema is the core of a Verified Knowledge Object (VKO) — a unit of knowledge a machine can fetch and anyone can check against its source. The schema carries the content and its evidentiary graph. Around it, a VKO adds what the checks found, the gaps it declares, and the licence it travels under. If you hold the object and the source it names, you can check every assertion against the text it came from. That is the point of the format.
+
 ## Two rules the schema exists to enforce
 
 **Every derived assertion resolves to a span.** A claim that cannot be traced to a
