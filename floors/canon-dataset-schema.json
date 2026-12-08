@@ -1,0 +1,306 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "canon-dataset-schema/1.0",
+ "title": "CANON Dataset Record",
+ "type": "object",
+ "required": [
+  "vko_id",
+  "vko_sha256",
+  "converter",
+  "doc_class",
+  "profile",
+  "coverage",
+  "unmapped"
+ ],
+ "properties": {
+  "vko_id": {
+   "type": "string"
+  },
+  "vko_sha256": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "source_sha256": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "schema_prime": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    }
+   }
+  },
+  "converter": {
+   "type": "object",
+   "required": [
+    "gear",
+    "gear_version",
+    "key_sha256"
+   ],
+   "properties": {
+    "gear": {
+     "const": "canon"
+    },
+    "gear_version": {
+     "type": "string"
+    },
+    "key_sha256": {
+     "type": "string"
+    },
+    "ruleset_hash": {
+     "type": "string"
+    },
+    "vocab_hash": {
+     "type": "string"
+    }
+   }
+  },
+  "doc_class": {
+   "type": "string",
+   "enum": [
+    "STATUTE",
+    "REGULATION",
+    "CASE_LAW",
+    "CONTRACT",
+    "CORPORATE_FILING",
+    "FINANCIAL_STATEMENT",
+    "RESEARCH_PAPER",
+    "TECHNICAL_MANUAL",
+    "PARTS_CATALOGUE",
+    "STANDARD_SPEC",
+    "RESUME",
+    "DATASET",
+    "INVOICE",
+    "POLICY_TERMS",
+    "UNCLASSED"
+   ]
+  },
+  "profile": {
+   "type": "string",
+   "enum": [
+    "general",
+    "professional",
+    "manual"
+   ]
+  },
+  "name": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "description": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "absence_kind": {
+     "type": "string",
+     "enum": [
+      "NA_BY_CLASS",
+      "NOT_DECLARED_BY_SOURCE",
+      "REDACTED_BY_SOURCE",
+      "ILLEGIBLE_SOURCE",
+      "NOT_READ",
+      "READ_UNCLASSIFIED",
+      "AMBIGUOUS_MULTIVALUE",
+      "CONFLICTING_IN_SOURCE"
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "type": "object",
+   "properties": {
+    "read_coverage": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "coverage_unit": {
+     "type": "string",
+     "enum": [
+      "CHAR",
+      "TOKEN",
+      "ELEMENT",
+      "PAGE"
+     ]
+    },
+    "classified_coverage": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "token_share_in_key": {
+     "type": "number"
+    }
+   }
+  },
+  "fact_type_counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "absences": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "field",
+     "absence_kind",
+     "rule_id"
+    ],
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "absence_kind": {
+      "type": "string",
+      "enum": [
+       "NA_BY_CLASS",
+       "NOT_DECLARED_BY_SOURCE",
+       "REDACTED_BY_SOURCE",
+       "ILLEGIBLE_SOURCE",
+       "NOT_READ",
+       "READ_UNCLASSIFIED",
+       "AMBIGUOUS_MULTIVALUE",
+       "CONFLICTING_IN_SOURCE"
+      ]
+     },
+     "rule_id": {
+      "type": "string"
+     },
+     "location_ptr": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "unmapped": {
+   "type": "object",
+   "required": [
+    "total",
+    "terms"
+   ],
+   "properties": {
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "terms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "word": {
+        "type": "string"
+       },
+       "occurrences": {
+        "type": "integer"
+       },
+       "passages": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "structure": {
+   "type": "object",
+   "properties": {
+    "groups": {
+     "type": "integer"
+    },
+    "rows": {
+     "type": "integer"
+    },
+    "tables": {
+     "type": "integer"
+    },
+    "structure_coverage": {
+     "type": "number"
+    },
+    "tables_with_sequence_gaps": {
+     "type": "integer"
+    }
+   }
+  },
+  "currency": {
+   "type": "object",
+   "properties": {
+    "currency_status": {
+     "type": "string",
+     "enum": [
+      "CURRENT",
+      "AMENDED",
+      "SUPERSEDED",
+      "WITHDRAWN_REPEALED",
+      "UNCHECKED"
+     ]
+    },
+    "supersedes_hash": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "superseded_by_hash": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "publisher": {
+   "type": "object",
+   "properties": {
+    "publisher_id": {
+     "type": "string"
+    },
+    "publisher_authority": {
+     "type": "string",
+     "enum": [
+      "ORIGINATOR",
+      "OFFICIAL_REPUBLISHER",
+      "LICENSED_REDISTRIBUTOR",
+      "UNVERIFIED_REPUBLISHER"
+     ]
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

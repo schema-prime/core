@@ -1,0 +1,85 @@
+{
+ "package": "schema-prime-floors",
+ "version": "1.0",
+ "date": "2026-12-08",
+ "purpose": "Two published schemas standing on Schema PRIME, with the plain-terms account of the system they serve. Written for third-party developers, auditors and underwriters, and for machines auditing in realtime.",
+ "base": {
+  "schema": "Schema PRIME",
+  "version": "5.1.0",
+  "sha256": "sha256:072fd266d83b183e26e27e01f5dd31ae395b5180cde62d84857cef698192ad8a"
+ },
+ "schemas": [
+  {
+   "id": "canon-dataset-schema",
+   "version": "1.0",
+   "layer": "conversion_time",
+   "populated_by": "the CANON gear (deterministic extraction)",
+   "written_when": "at the conversion of a VKO",
+   "files": {
+    "contract": "canon-dataset-schema.md",
+    "machine_readable": "canon-dataset-schema.json"
+   },
+   "sha256": {
+    "contract": "sha256:1f967996fb67a8dac8f9bd370e7eccbd083aa53924f1517acb9213168331407b",
+    "machine_readable": "sha256:9e869ba839feba5bb9f6ac499aa915a600d7173ee7786c1ecb914ad207732f51"
+   },
+   "carries": "observed characteristics of one VKO: identity, class, coverage, labelled absences, unmapped terms. No risk opinion."
+  },
+  {
+   "id": "reliance-schema",
+   "version": "1.1",
+   "layer": "reliance_time",
+   "populated_by": "the platform (CVS layer)",
+   "written_when": "at each act of reliance on a VKO",
+   "files": {
+    "contract": "reliance-schema.md",
+    "machine_readable": "reliance-schema.json"
+   },
+   "sha256": {
+    "contract": "sha256:c1ed0ffe7ee196bbc21426f6d722a2ca396ec44b3d3c28dbe2df01a90c434fe5",
+    "machine_readable": "sha256:ff1fffcfd0ef091115951c02598fee110b8d74dc2a2ab4807927987084762f12"
+   },
+   "carries": "one act: the relying agent, the claims relied on, the declared use, the declared value at risk, the object's snapshot at fetch, and the tally against its invoice."
+  }
+ ],
+ "surfaces": [
+  {
+   "n": 1,
+   "name": "human_confirmation",
+   "consumer": "the publisher",
+   "reads": "canon-dataset-schema record (name, description)"
+  },
+  {
+   "n": 2,
+   "name": "machine_catalogue",
+   "consumer": "inbound agents",
+   "reads": "canon-dataset-schema records, aggregated"
+  },
+  {
+   "n": 3,
+   "name": "receipt_and_invoice",
+   "consumer": "the platform and its auditors",
+   "reads": "reliance-schema records, tallied pairwise"
+  },
+  {
+   "n": 4,
+   "name": "underwriting_and_audit",
+   "consumer": "underwriters and adjusters",
+   "reads": "both schemas' records: aggregates to price, single-act snapshots to adjudicate"
+  }
+ ],
+ "auditor_instructions": [
+  "Take the schema hash from the record's contracts block.",
+  "Fetch the schema file from this repository or any mirror.",
+  "Recompute sha256 over the fetched bytes; proceed only on an exact match.",
+  "Validate the record against the JSON Schema (draft 2020-12).",
+  "Recompute any relied field from the object the record names; never trust a copied value.",
+  "For a reliance record, check the invoice tally: match_status ONE_SIDED or MISMATCHED is a finding, not a footnote."
+ ],
+ "rules": [
+  "Records are self-describing: the contracts block names every schema and version in force for that record.",
+  "A record cannot pin its own schema; each layer is pinned by the layer above it or by this manifest.",
+  "If this manifest and a record disagree, the hashes win.",
+  "Interpretation (risk opinion, eligibility, pricing) is never carried in these schemas' records; it belongs to the reader's own layer."
+ ]
+}

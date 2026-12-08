@@ -1,0 +1,317 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "reliance-schema/1.1",
+ "title": "Reliance Record",
+ "type": "object",
+ "required": [
+  "reliance_id",
+  "timestamp",
+  "time_source",
+  "actor",
+  "witness",
+  "object",
+  "snapshot",
+  "relied_claim_ids",
+  "use_class",
+  "fitness",
+  "declared_value_at_risk",
+  "declared_price",
+  "outcome",
+  "invoice",
+  "contracts"
+ ],
+ "properties": {
+  "reliance_id": {
+   "type": "string"
+  },
+  "timestamp": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "time_source": {
+   "type": "string",
+   "enum": [
+    "RFC3161_TSA",
+    "ROUGHTIME_MULTI",
+    "PLATFORM_CLOCK"
+   ]
+  },
+  "actor": {
+   "type": "object",
+   "required": [
+    "agent_id",
+    "agent_operator_id"
+   ],
+   "properties": {
+    "agent_id": {
+     "type": "string"
+    },
+    "agent_operator_id": {
+     "type": "string"
+    }
+   }
+  },
+  "witness": {
+   "type": "object",
+   "required": [
+    "witness_operator_id"
+   ],
+   "properties": {
+    "witness_operator_id": {
+     "type": "string"
+    },
+    "independence_attestation_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "object": {
+   "type": "object",
+   "required": [
+    "vko_id",
+    "vko_sha256"
+   ],
+   "properties": {
+    "vko_id": {
+     "type": "string"
+    },
+    "vko_sha256": {
+     "type": "string"
+    }
+   }
+  },
+  "snapshot": {
+   "type": "object",
+   "required": [
+    "currency_status",
+    "fitness_result"
+   ],
+   "properties": {
+    "currency_status": {
+     "type": "string"
+    },
+    "absence_counts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "fitness_result": {
+     "type": "string"
+    }
+   }
+  },
+  "relied_claim_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "use_class": {
+   "type": "string",
+   "enum": [
+    "INFORMATIONAL",
+    "HUMAN_REVIEWED_ADVISORY",
+    "AUTOMATED_DECISION",
+    "AUTOMATED_FINANCIAL_EXECUTION",
+    "AUTOMATED_PHYSICAL_ACTUATION",
+    "COMPLIANCE_DETERMINATION",
+    "EMPLOYMENT_DECISION"
+   ]
+  },
+  "fitness": {
+   "type": "object",
+   "required": [
+    "matrix_version",
+    "result"
+   ],
+   "properties": {
+    "matrix_version": {
+     "type": "string"
+    },
+    "result": {
+     "type": "string",
+     "enum": [
+      "FIT",
+      "UNFIT_OVERRIDDEN",
+      "UNFIT_BLOCKED",
+      "NOT_EVALUATED"
+     ]
+    }
+   }
+  },
+  "declared_value_at_risk": {
+   "type": "object",
+   "required": [
+    "amount_minor",
+    "currency"
+   ],
+   "properties": {
+    "amount_minor": {
+     "type": "integer"
+    },
+    "currency": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 3
+    }
+   }
+  },
+  "declared_price": {
+   "type": "object",
+   "required": [
+    "amount_minor",
+    "currency"
+   ],
+   "properties": {
+    "amount_minor": {
+     "type": "integer"
+    },
+    "currency": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 3
+    }
+   }
+  },
+  "outcome": {
+   "type": "string",
+   "enum": [
+    "SERVED",
+    "DENIED",
+    "REFUSED"
+   ]
+  },
+  "invoice": {
+   "type": "object",
+   "required": [
+    "invoice_id",
+    "match_status"
+   ],
+   "properties": {
+    "invoice_id": {
+     "type": "string"
+    },
+    "match_status": {
+     "type": "string",
+     "enum": [
+      "MATCHED",
+      "MISMATCHED",
+      "ONE_SIDED"
+     ]
+    },
+    "mismatch_fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "match_latency_ms": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "downstream_act_receipt_hash": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contracts": {
+   "type": "object",
+   "required": [
+    "reliance_schema",
+    "dataset_schema",
+    "schema_prime"
+   ],
+   "properties": {
+    "reliance_schema": {
+     "type": "object",
+     "required": [
+      "id",
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string"
+      }
+     }
+    },
+    "dataset_schema": {
+     "type": "object",
+     "required": [
+      "id",
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string"
+      }
+     }
+    },
+    "schema_prime": {
+     "type": "object",
+     "required": [
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string"
+      }
+     }
+    },
+    "fitness_matrix": {
+     "type": "object",
+     "properties": {
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string"
+      }
+     }
+    },
+    "catalogue": {
+     "type": "object",
+     "properties": {
+      "gear": {
+       "type": "string"
+      },
+      "gear_version": {
+       "type": "string"
+      },
+      "key_sha256": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "description": "The contracts this record was written under, named by hash. An auditor fetches each schema BY hash from the registry and verifies the bytes hash to the value standing here; a hash the policy never scheduled is itself a finding."
+  }
+ },
+ "additionalProperties": true
+}
