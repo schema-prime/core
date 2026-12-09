@@ -1,0 +1,15 @@
+{
+  "schema": "Schema PRIME — Core Knowledge Object",
+  "file": "core.v5.json",
+  "id": "urn:cko:core:5.1.0",
+  "version": "5.1.0",
+  "sha256": "c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d",
+  "pinned_on": "2026-12-09",
+  "rule": "This hash is the identity of the schema. Every surface that carries a copy — the machine package, the extraction bench, VEX PRIME, the simulators — checks its copy against this pin. A copy that hashes differently is drift: it is not patched in place; it is closed by a placement that swaps the bytes and the pin together and verifies. A schema change is made here, in this repository, first: new bytes, new hash, new pin — then placed to the surfaces.",
+  "surfaces_measured_2026_12_09": {
+    "schema-prime/core (this repo)": "c4ca5e7f — the source of record",
+    "VEX Extraction Bench": "c4ca5e7f — aligned",
+    "Machine package 1.0.15": "c4ca5e7f — aligned (core.v5.json ships inside the package at gold-builders/core.v5.json)",
+    "VEX PRIME (app)": "072fd266 (5.0.3), machine 1.0.11 — alignment lands with the 1.0.15 freeze placement"
+  }
+}
