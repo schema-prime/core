@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:cko:core:5.1.0",
+  "$id": "urn:cko:core:5.2.0",
   "x-512-declaration": {
     "artifact": "schema-prime/core",
-    "schema_id": "urn:cko:core:5.1.0",
-    "version": "5.1.0",
+    "schema_id": "urn:cko:core:5.2.0",
+    "version": "5.2.0",
     "status": "canonical",
     "amendment_path": "Amendment is by the steward's decision in schema-prime/core only, shipped as a new version with a CHANGELOG entry and a newly published pin in MANIFEST.md. No other copy of this schema may be amended. A copy whose SHA-256 differs from the published pin is not this schema.",
     "evaluation": "Before use, hash the copy and compare the digest with the pin published for this version in schema-prime/core's MANIFEST.md. On mismatch, refuse to use the copy as this schema and report the expected and actual digests."
@@ -1466,7 +1466,8 @@
               "whitespace_collapsed",
               "control_characters_stripped",
               "unicode_nfc",
-              "unicode_nfkc"
+              "unicode_nfkc",
+              "space_characters_normalized"
             ],
             "description": "One normalisation actually applied and verified."
           },

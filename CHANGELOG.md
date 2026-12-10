@@ -1,5 +1,14 @@
 # Core Schema — Changelog
 
+## v5.1.0 → v5.2.0
+
+Released file: `core.v5.json`, `$id` `urn:cko:core:5.2.0`, 82,230 bytes, SHA-256 `009feca982fc1909049dc868a40f90026d0d6c32242a250b5a419f365805f435`.
+
+**Added — one glyph_normalization token.** `space_characters_normalized` joins the allowed list in `extraction_quality.glyph_normalization`. It names the act the extraction machine already performs and declares under the operator's space rule (Machine 1.0.12): space characters of other kinds (the Unicode Zs class, e.g. the no-break space) carried as the ordinary space, one for one, length-preserving, the count declared beside it. The existing token `whitespace_collapsed` names a different act — runs of whitespace collapsed, length-changing — and objects had been declaring the space rule's act under a name the list did not carry, so every such object (the CVS implementation paper, LinkedIn-class profile exports, the Canada Gazette) failed validation on exactly that token while being complete and honestly declared. The list now names the act; nothing was renamed, and no object changes what it declares.
+
+**Compatibility.** Additive only. No field was renamed, retyped, re-scoped or removed; no constraint was loosened or tightened beyond the one enum value added. Every object valid under v5.1.0 remains valid under v5.2.0.
+
+---
 ## v5.0.3 → v5.1.0
 
 Released file: `core.v5.json`, `$id` `urn:cko:core:5.1.0`, 82,185 bytes, SHA-256 `c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d`.

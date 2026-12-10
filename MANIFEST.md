@@ -8,6 +8,7 @@ each object answers *what*.
 | 4.0.0 | _tag pending_ | `451348f4dc832c6ca364bb2d932a3ba732cf7150579e2f12183008e5090e1ffc` | _pending_ | _pending_ | _pending_ |
 | 5.0.3 | _tag pending_ | `072fd266d83b183e26e27e01f5dd31ae395b5180cde62d84857cef698192ad8a` | _pending_ | _pending_ | _pending_ |
 | 5.1.0 | _tag pending_ | `c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d` | _pending_ | _pending_ | _pending_ |
+| 5.2.0 | _tag pending_ | `009feca982fc1909049dc868a40f90026d0d6c32242a250b5a419f365805f435` | _pending_ | _pending_ | _pending_ |
 
 ## Governance digest
 
@@ -30,6 +31,8 @@ Digest for v5.1.0 is of `core.v5.json` as amended, 82,185 bytes. SHA-256 `c4ca5e
 identity declarations (`original_name`, `document_slug`, `run_id`) and the
 `x-512-declaration` metadata block to v5.0.3; nothing else in the schema changed.
 Not yet tagged or anchored.
+
+Digest for v5.2.0 is of `core.v5.json` as amended, 82,230 bytes. SHA-256 `009feca982fc1909049dc868a40f90026d0d6c32242a250b5a419f365805f435`. It adds one token, `space_characters_normalized`, to the `glyph_normalization` list in v5.1.0; nothing else in the schema changed. Not yet tagged or anchored.
 
 ## Rules
 
