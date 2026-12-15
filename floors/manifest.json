@@ -6,7 +6,7 @@
  "base": {
   "schema": "Schema PRIME",
   "version": "5.1.0",
-  "sha256": "sha256:072fd266d83b183e26e27e01f5dd31ae395b5180cde62d84857cef698192ad8a"
+  "sha256": "sha256:c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d"
  },
  "schemas": [
   {
