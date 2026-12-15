@@ -83,13 +83,13 @@ recomputation, not a request.
 ## The pins
 
 - Schema PRIME 5.1.0 —
-  sha256:072fd266d83b183e26e27e01f5dd31ae395b5180cde62d84857cef698192ad8a
+  sha256:c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d
 - canon-dataset-schema.md —
   sha256:1f967996fb67a8dac8f9bd370e7eccbd083aa53924f1517acb9213168331407b
 - canon-dataset-schema.json —
   sha256:9e869ba839feba5bb9f6ac499aa915a600d7173ee7786c1ecb914ad207732f51
 - reliance-schema.md —
-  sha256:c1ed0ffe7ee17a4f3c1f3f1c0cd03a26d5acfaeb8ebeb7ef6be8b9bfaa8c1cf
+  sha256:c1ed0ffe7ee196bbc21426f6d722a2ca396ec44b3d3c28dbe2df01a90c434fe5
 - reliance-schema.json —
   sha256:ff1fffcfd0ef0fb52fb8bc3b67b4ee09f7ff67eff9e15f4e2e2dbf4ae5c1d9
 
