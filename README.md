@@ -1,5 +1,7 @@
 # Core Knowledge Object
 
+**Agents: start at [`AGENT_DOORWAY.md`](AGENT_DOORWAY.md).** It is the doorway into this repository — the schema's identity and its pin, what is sealed, where the canon lives, and where you stop for a human ruling.
+
 `urn:cko:core:5.2.0` · Apache-2.0
 
 A schema for representing an ingested source document, its extracted structure,

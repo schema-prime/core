@@ -10,6 +10,15 @@ each object answers *what*.
 | 5.1.0 | _tag pending_ | `c4ca5e7f02efa782f28ff3baf6c83aae2dfa91efe7039ea5ea15b8932a7e8c4d` | _pending_ | _pending_ | _pending_ |
 | 5.2.0 | v5.2.0 | `009feca982fc1909049dc868a40f90026d0d6c32242a250b5a419f365805f435` | _pending_ | _pending_ | _pending_ |
 
+## Repository records
+
+Filed under this manifest's new-rows rule; the schema table above is untouched and keeps its one-row-per-release meaning.
+
+| File | SHA-256 | Filed |
+| --- | --- | --- |
+| `AGENT_DOORWAY.md` | `79d5df648493a29e0ea4d058fdce0bebcda3e2044fb0490af2a963947eee14c3` | 2026-12-25 |
+| `EXECUTION_BOUNDARY.md` | `ce3a0eba1da9f1d805617391a75c67608c5de3010f334f1dca238ef2a7d067a7` | 2026-12-25 |
+
 ## Governance digest
 
 `GOVERNANCE.md` is versioned and hashed separately from the schema. It must be able
