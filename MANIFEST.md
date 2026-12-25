@@ -18,6 +18,7 @@ Filed under this manifest's new-rows rule; the schema table above is untouched a
 | --- | --- | --- |
 | `AGENT_DOORWAY.md` | `79d5df648493a29e0ea4d058fdce0bebcda3e2044fb0490af2a963947eee14c3` | 2026-12-25 |
 | `EXECUTION_BOUNDARY.md` | `ce3a0eba1da9f1d805617391a75c67608c5de3010f334f1dca238ef2a7d067a7` | 2026-12-25 |
+| `SYSTEM_CANON.md` | `3252cd176b7cb297fb5e6f96f4d32dfe67a6d325ba85150c14aa45499e1766a2` | 2026-12-25 |
 
 ## Governance digest
 
